@@ -4,7 +4,7 @@
     {
       "repository": "xisohi/CHINA-IPTV",
       "file": "Unicast/guangdong/unicom.txt",
-      "sha": "a3e1a73d4fe2d6decf633862a2e55e83e8e0c2e1",
+      "sha": "5c6fdb985adefdfe06eb03c0afbeb97beb0f7392",
       "parsedEntries": 192,
       "acceptedEntries": 192,
       "rejectedNonUnicom": 0
@@ -12,7 +12,7 @@
     {
       "repository": "lu791758-hub/GDIPTV",
       "file": "tv.m3u",
-      "sha": "e0addaad6761b998c257e1af4a82e4fffe25aa3e",
+      "sha": "0c269e04446468f85504a825ac0a334481e91402",
       "parsedEntries": 224,
       "acceptedEntries": 163,
       "rejectedNonUnicom": 61
