@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-16T19:58:36.318Z",
+  "generatedAt": "2026-12-17T02:43:07.668Z",
   "upstreamRepository": "Tzwcard/ChinaTelecom-GuangdongIPTV-RTP-List",
-  "upstreamSha": "12e2e96515947f0a0422213491368a734d23b824",
+  "upstreamSha": "14c10651050dfe48660dc6aa98fa724bcfc44044",
   "udpxy": {
     "protocol": "http",
     "host": "192.168.5.7",
@@ -32,8 +32,8 @@
       ]
     },
     "epg": {
-      "bytes": 1212727,
-      "sha256": "c87fd78726f8f4ed4c19c81066e5323e5e8fab6a401add0277f123c82adf85e6"
+      "bytes": 1497692,
+      "sha256": "29a668e0b82cf18dbef03d69614a3cdac83f7c0fae990cc51000cf137a7a4aaa"
     }
   },
   "filtered": {
