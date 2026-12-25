@@ -4,9 +4,9 @@
     {
       "repository": "xisohi/CHINA-IPTV",
       "file": "Unicast/guangdong/unicom.txt",
-      "sha": "ccd325c161ee39a43168de5e52ddc54798468c1f",
-      "parsedEntries": 192,
-      "acceptedEntries": 192,
+      "sha": "40b08a03f53c631e192baa1fd1251ef7bb5a5b00",
+      "parsedEntries": 277,
+      "acceptedEntries": 277,
       "rejectedNonUnicom": 0
     },
     {
@@ -18,28 +18,28 @@
       "rejectedNonUnicom": 61
     }
   ],
-  "upstreamEntries": 355,
+  "upstreamEntries": 440,
   "filteredNonUnicom": 61,
   "excludedCctv4KLines": 1,
-  "deduplicatedEntries": 158,
-  "standardDefinitionLinesRemoved": 64,
+  "deduplicatedEntries": 213,
+  "standardDefinitionLinesRemoved": 99,
   "standardDefinitionOnlyFallbackChannels": 2,
-  "selectedChannels": 124,
-  "selectedLines": 308,
-  "alternateEntries": 184,
-  "fourKChannels": 12,
-  "fourKLines": 17,
-  "renderedPrimaryEntries": 325,
+  "selectedChannels": 138,
+  "selectedLines": 296,
+  "alternateEntries": 158,
+  "fourKChannels": 13,
+  "fourKLines": 18,
+  "renderedPrimaryEntries": 314,
   "groups": {
-    "4K超高清": 12,
-    "央视": 24,
+    "4K超高清": 13,
+    "央视": 26,
     "卫视": 36,
     "广东": 14,
-    "地方": 8,
-    "少儿": 4,
+    "地方": 12,
+    "少儿": 7,
     "教育": 8,
     "专业": 2,
-    "其它": 28
+    "其它": 33
   },
   "primaryPlaylistMode": "merged-all-lines-plus-4k-group",
   "simplePlaylistMode": "best-line-per-channel-plus-4k-group",
@@ -261,6 +261,7 @@
     "acceptedEntries": 176,
     "rejectedEntries": 0,
     "skippedExistingEntries": 0,
+    "excludedUpstreamUnverifiedEntries": 7,
     "provenance": [
       {
         "filename": "1949.txt",
@@ -314,7 +315,7 @@
       }
     ]
   },
-  "totalInputEntries": 530,
+  "totalInputEntries": 608,
   "multicast": {
     "schemaVersion": 1,
     "provenance": [
@@ -433,13 +434,11 @@
     "missingFromUnicast": [
       "潮州综合",
       "VSPN电竞",
-      "广东公共",
       "精选频道2",
       "佛山公共",
       "佛山影视",
       "河源公共",
       "精选频道1",
-      "炫动卡通",
       "阳江文化生活频道",
       "阳江综合频道",
       "广东综艺",
