@@ -280,13 +280,24 @@ const secondary = parseSecondary(readText(secondaryInput));
 const supplement = args.supplement ? JSON.parse(readText(args.supplement)) : null;
 const supplementAccepted = [];
 const unverifiedAccepted = [];
-const supplementReport = { addedChannels: [], addedAlternateLines: [], quarantinedChannels: [], acceptedEntries: 0, rejectedEntries: 0, skippedExistingEntries: 0 };
+const supplementReport = { addedChannels: [], addedAlternateLines: [], quarantinedChannels: [], acceptedEntries: 0, rejectedEntries: 0, skippedExistingEntries: 0, excludedUpstreamUnverifiedEntries: 0 };
+// An unverified supplement resource stays quarantined even if an upstream
+// later publishes the same resource (auth query parameters may differ).
+const unverifiedResourceKeys = new Set();
 if (supplement) {
   if (supplement.schemaVersion !== 1 || !Array.isArray(supplement.unicast) || !Array.isArray(supplement.multicast)) {
     throw new Error('Invalid Guangdong Unicom supplement schema');
   }
+  for (const item of supplement.unicast) {
+    if (item.playbackStatus !== 'verified' && isUnicomIptvUrl(item.url)) {
+      unverifiedResourceKeys.add(resourceKey(item.url));
+    }
+  }
+  supplementReport.excludedUpstreamUnverifiedEntries = [...primary.accepted, ...secondary.accepted]
+    .filter(entry => unverifiedResourceKeys.has(resourceKey(entry.url))).length;
   const existingNames = new Set([...primary.accepted, ...secondary.accepted]
-    .filter(entry => !isBrokenCctv4KResource(entry.url)).map(entry => entry.name));
+    .filter(entry => !isBrokenCctv4KResource(entry.url) && !unverifiedResourceKeys.has(resourceKey(entry.url)))
+    .map(entry => entry.name));
   for (const item of supplement.unicast) {
     if (!item.name || /[\r\n"]/.test(item.name) || !isUnicomIptvUrl(item.url)) {
       supplementReport.rejectedEntries += 1;
@@ -327,7 +338,8 @@ function isExcludedCctv4K(entry) {
 
 const combinedCandidates = [...primary.accepted, ...secondary.accepted, ...supplementAccepted];
 const excludedCctv4KLines = combinedCandidates.filter(isExcludedCctv4K).length;
-const combined = combinedCandidates.filter(entry => !isExcludedCctv4K(entry))
+const combined = combinedCandidates
+  .filter(entry => !isExcludedCctv4K(entry) && !unverifiedResourceKeys.has(resourceKey(entry.url)))
   .map((entry, index) => ({ ...entry, globalIndex: index }));
 
 if (combined.length < 20) {

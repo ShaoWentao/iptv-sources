@@ -104,7 +104,10 @@ test('keeps unknown-resolution playback-tested alternatives behind 1080 while ex
 test('unverified attachment URLs stay out of main playlists and remain in an explicit candidate file', () => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'unicom-unverified-'));
   try {
-    fs.writeFileSync(path.join(temp, 'primary.txt'), Array.from({ length: 22 }, (_, i) => `频道${i},${url(i, '244')}`).join('\n'));
+    // Upstream republishing the same unverified resource (even with a
+    // different auth query) must not pull it into the main playlists.
+    fs.writeFileSync(path.join(temp, 'primary.txt'), Array.from({ length: 22 }, (_, i) => `频道${i},${url(i, '244')}`)
+      .concat([`旧鉴权频道,${url(200, '143')}&accountinfo=upstream-copy`]).join('\n'));
     fs.writeFileSync(path.join(temp, 'secondary.m3u'), '#EXTM3U\n');
     fs.writeFileSync(path.join(temp, 'supplement.json'), JSON.stringify({ schemaVersion: 1, provenance: [],
       unicast: [{ name: '旧鉴权频道', url: url(200, '143'), playbackStatus: 'unverified' }], multicast: [] }));
@@ -119,6 +122,7 @@ test('unverified attachment URLs stay out of main playlists and remain in an exp
     const report = JSON.parse(fs.readFileSync(path.join(temp, 'gd-unicom-report.json')));
     assert.deepEqual(report.supplement.addedChannels, []);
     assert.deepEqual(report.supplement.quarantinedChannels, ['旧鉴权频道']);
+    assert.equal(report.supplement.excludedUpstreamUnverifiedEntries, 1);
     assert.equal(report.selectedChannels, 22);
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
